@@ -1,0 +1,55 @@
+data:
+  raw_train_dir: data/raw/train
+  supplement_dir: data/raw/shimaazizi_handgestures
+  train_dir: data/processed/crops
+  validation_dir: data/processed/validation
+  test_dir: data/processed/test
+  image_size: [100, 100]
+  hand_detection_confidence: 0.35
+  class_labels:
+    fist: fist
+    left_hand: ignore
+    none: none
+    open_hand: open_hand
+    right_hand: ignore
+    supplement_fist: fist
+    supplement_open_palm: open_hand
+    supplement_peace: victory
+    supplement_thumbs_up: thumbs_up
+
+training:
+  batch_size: 32
+  epochs: 30
+  learning_rate: 0.0001
+  validation_split: 0.15
+  validation_fraction: 0.15
+  test_fraction: 0.15
+  early_stopping_patience: 7
+  minimum_samples_per_class: 20
+  max_user_images_per_session_class: 16
+  seed: 42
+  model_path: models/gesture_cnn.pt
+  metadata_path: models/metadata.json
+
+realtime:
+  camera_index: 0
+  confidence_threshold: 0.75
+  stable_frames: 5
+  cooldown_seconds: 1.0
+  exit_hold_seconds: 2.0
+  show_window: true
+
+commands:
+  mapping_confirmed: true
+  # Mapeo de las cuatro poses a acciones de presentación.
+  actions:
+    open_hand: next
+    fist: previous
+    victory: start
+    thumbs_up: exit
+
+presentation:
+  next_key: right
+  previous_key: left
+  start_key: f5
+  exit_key: esc
